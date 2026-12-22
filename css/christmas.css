@@ -1,0 +1,59 @@
+/* Seasonal layer. To remove: delete the christmas.css <link> and the
+   greeting in .hero-badge from index.html and fr/index.html. */
+
+/* Fairy lights under the navigation bar */
+.navbar::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    height: 16px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 16px 8px, #ff5a5a 0 4px, rgba(255, 90, 90, 0.35) 5px, transparent 8px),
+        radial-gradient(circle at 48px 8px, #ffd76a 0 4px, rgba(255, 215, 106, 0.35) 5px, transparent 8px),
+        radial-gradient(circle at 80px 8px, #58d68d 0 4px, rgba(88, 214, 141, 0.35) 5px, transparent 8px),
+        radial-gradient(circle at 112px 8px, #fff6dc 0 4px, rgba(255, 246, 220, 0.35) 5px, transparent 8px);
+    background-size: 128px 16px;
+    animation: xmasTwinkle 3s ease-in-out infinite;
+}
+
+/* Hero particles become falling snow */
+.particle {
+    top: 0;
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    animation-name: xmasSnow;
+    animation-timing-function: linear;
+}
+
+.particle:nth-child(3n) { width: 4px; height: 4px; }
+.particle:nth-child(4n) { width: 10px; height: 10px; }
+
+/* Red and gold badges */
+.hero-badge,
+.releases .release-card:first-child .release-badge {
+    background: #a3152a;
+    border: 1px solid #ffd76a;
+    color: #fff6dc;
+}
+
+@keyframes xmasSnow {
+    0% { transform: translate(0, -20px); opacity: 0; }
+    10% { opacity: 0.9; }
+    50% { transform: translate(25px, 50vh); }
+    90% { opacity: 0.7; }
+    100% { transform: translate(-10px, 100vh); opacity: 0; }
+}
+
+@keyframes xmasTwinkle {
+    50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar::after { animation: none; }
+    .particle { animation: none; opacity: 0; }
+}
